@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ujian Bahasa Inggris Kelas XII SMK</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    .font-serif { font-family: 'Crimson Pro', Georgia, serif; }
+    .font-sans { font-family: 'Inter', system-ui, sans-serif; }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .animate-fade { animation: fadeIn 0.6s ease-out forwards; }
+    .animate-slide { animation: slideIn 0.5s ease-out forwards; }
+    .animate-pulse-slow { animation: pulse 2s ease-in-out infinite; }
+    
+    .animated-bg {
+      background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+    
+    .option-btn {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .option-btn:hover:not(.selected):not(.correct):not(.incorrect) {
+      transform: translateX(8px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .progress-bar {
+      transition: width 0.5s ease-out;
+    }
+    
+    .certificate {
+      background: linear-gradient(135deg, #fffef0 0%, #fff8dc 50%, #fffef0 100%);
+      border: 4px double #c9a227;
+      position: relative;
+    }
+    
+    .certificate::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border: 2px solid #d4af37;
+      pointer-events: none;
+    }
+    
+    .gold-text {
+      background: linear-gradient(135deg, #c9a227, #f4d03f, #c9a227);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .stamp {
+      border: 3px solid #1e40af;
+      border-radius: 50%;
+      padding: 10px;
+      transform: rotate(-15deg);
+    }
+    
+    .reading-passage {
+      background: linear-gradient(to right, #f8fafc, #f1f5f9);
+      border-left: 4px solid #3b82f6;
+    }
+    
+    @media print {
+      .no-print { display: none !important; }
+      .certificate { 
+        width: 100% !important;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Touch-friendly adjustments for mobile */
+    @media (max-width: 768px) {
+      .option-btn {
+        min-height: 60px;
+      }
+      button {
+        min-height: 48px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-sans animated-bg overflow-auto">
+  <div id="app" class="w-full h-full overflow-auto"><!-- Landing Page -->
+   <div id="landing-page" class="min-h-full flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-white/95 backdrop-blur rounded-3xl shadow-2xl p-6 md:p-12 animate-fade"><!-- Header -->
+     <div class="text-center mb-6 md:mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-pink-600 to-purple-700 rounded-2xl mb-4 md:mb-6 shadow-lg">
+       <svg class="w-8 h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+       </svg>
+      </div>
+      <h1 id="main-title" class="font-serif text-2xl md:text-4xl font-bold text-slate-800 mb-2 md:mb-3">UJIAN BAHASA INGGRIS KELAS XII SMK</h1>
+      <h2 class="text-lg md:text-2xl font-semibold text-pink-700 mb-2">Tata Busana, Kecantikan &amp; Tata Boga</h2>
+      <p class="text-sm md:text-base text-slate-600">Kurikulum Merdeka - Kompetensi Keahlian</p>
+     </div><!-- Info Cards -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 md:mb-8">
+      <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl p-3 md:p-4 text-center">
+       <div class="text-xl md:text-2xl font-bold text-pink-700">
+        40
+       </div>
+       <div class="text-xs text-pink-600">
+        Soal
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-3 md:p-4 text-center">
+       <div class="text-xl md:text-2xl font-bold text-green-700">
+        70
+       </div>
+       <div class="text-xs text-green-600">
+        KKM
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-3 md:p-4 text-center">
+       <div class="text-xl md:text-2xl font-bold text-amber-700">
+        90
+       </div>
+       <div class="text-xs text-amber-600">
+        Menit
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-3 md:p-4 text-center">
+       <div class="text-xl md:text-2xl font-bold text-purple-700">
+        A-E
+       </div>
+       <div class="text-xs text-purple-600">
+        Pilihan
+       </div>
+      </div>
+     </div><!-- Student Form -->
+     <div class="space-y-3 md:space-y-4 mb-6 md:mb-8">
+      <div><label class="block text-sm font-medium text-slate-700 mb-2">Nama Lengkap Siswa</label> <input type="text" id="student-name" placeholder="Masukkan nama lengkap..." class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-pink-500 focus:ring-4 focus:ring-pink-100 transition-all outline-none text-base md:text-lg">
+      </div>
+      <div class="grid grid-cols-2 gap-3 md:gap-4">
+       <div><label class="block text-sm font-medium text-slate-700 mb-2">Kelas</label> <input type="text" id="student-class" placeholder="XII Busana 1" class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-pink-500 focus:ring-4 focus:ring-pink-100 transition-all outline-none text-sm md:text-base">
+       </div>
+       <div><label class="block text-sm font-medium text-slate-700 mb-2">No. Absen</label> <input type="number" id="student-number" placeholder="No." min="1" max="40" class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-pink-500 focus:ring-4 focus:ring-pink-100 transition-all outline-none text-sm md:text-base">
+       </div>
+      </div>
+      <div><label class="block text-sm font-medium text-slate-700 mb-2">Kompetensi Keahlian</label> <select id="student-major" class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-pink-500 focus:ring-4 focus:ring-pink-100 transition-all outline-none text-sm md:text-base"> <option value="">Pilih kompetensi...</option> <option value="Tata Busana">Tata Busana</option> <option value="Kecantikan Kulit dan Rambut">Kecantikan Kulit dan Rambut</option> <option value="Tata Boga">Tata Boga / Kuliner</option> </select>
+      </div>
+      <div><label class="block text-sm font-medium text-slate-700 mb-2">Nama Sekolah</label> <input type="text" id="school-name" placeholder="SMK Negeri 1 Jakarta" class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-pink-500 focus:ring-4 focus:ring-pink-100 transition-all outline-none text-sm md:text-base">
+      </div>
+      <div><label class="block text-sm font-medium text-slate-700 mb-2">Nama Guru Mata Pelajaran</label> <input type="text" id="teacher-name" placeholder="Dra. Siti Aminah, M.Pd" class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-pink-500 focus:ring-4 focus:ring-pink-100 transition-all outline-none text-sm md:text-base">
+      </div>
+     </div><!-- Instructions -->
+     <div class="bg-slate-50 rounded-xl p-4 md:p-5 mb-6 md:mb-8">
+      <h3 class="font-semibold text-slate-800 mb-3 flex items-center gap-2 text-sm md:text-base">
+       <svg class="w-5 h-5 text-pink-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg> Petunjuk Pengerjaan</h3>
+      <ul class="text-xs md:text-sm text-slate-600 space-y-2">
+       <li class="flex items-start gap-2"><span class="text-pink-500 mt-1">•</span> Baca setiap teks dengan cermat sebelum menjawab pertanyaan</li>
+       <li class="flex items-start gap-2"><span class="text-pink-500 mt-1">•</span> Pilih jawaban yang paling tepat dari opsi A, B, C, D, atau E</li>
+       <li class="flex items-start gap-2"><span class="text-pink-500 mt-1">•</span> Gunakan fitur Text-to-Speech untuk mendengarkan soal dalam bahasa Inggris</li>
+       <li class="flex items-start gap-2"><span class="text-pink-500 mt-1">•</span> Gunakan tombol navigasi cepat untuk melompat ke soal tertentu</li>
+       <li class="flex items-start gap-2"><span class="text-pink-500 mt-1">•</span> Sertifikat KOMPETEN diberikan jika nilai ≥ 70, langsung tampil setelah selesai</li>
+       <li class="flex items-start gap-2"><span class="text-pink-500 mt-1 font-bold">📸</span> <strong>PENTING: Screenshot sertifikat Anda sebagai bukti hasil ujian</strong></li>
+      </ul>
+     </div><!-- Start Button --> <button id="start-btn" onclick="startExam()" class="w-full py-4 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-semibold text-base md:text-lg rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"> Mulai Ujian </button>
+     <p class="text-center text-xs text-slate-500 mt-4">Pastikan koneksi internet stabil selama mengerjakan ujian</p>
+    </div>
+   </div><!-- Exam Page -->
+   <div id="exam-page" class="hidden min-h-full p-3 md:p-4">
+    <div class="max-w-4xl mx-auto"><!-- Exam Header -->
+     <div class="bg-white/95 backdrop-blur rounded-2xl shadow-xl p-3 md:p-4 mb-3 md:mb-4 sticky top-3 md:top-4 z-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 md:gap-4">
+       <div class="flex items-center gap-2 md:gap-3">
+        <div class="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-pink-600 to-purple-600 rounded-xl flex items-center justify-center">
+         <svg class="w-4 h-4 md:w-5 md:h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+         </svg>
+        </div>
+        <div>
+         <p class="font-semibold text-slate-800 text-sm md:text-base" id="exam-student-name">Nama Siswa</p>
+         <p class="text-xs text-slate-500" id="exam-student-class">Kelas</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-2 md:gap-4">
+        <div class="text-center">
+         <div class="text-lg md:text-2xl font-bold text-pink-700" id="timer">
+          90:00
+         </div>
+         <div class="text-xs text-slate-500">
+          Waktu
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="text-lg md:text-2xl font-bold text-green-700">
+          <span id="answered-count">0</span>/40
+         </div>
+         <div class="text-xs text-slate-500">
+          Jawaban
+         </div>
+        </div><button onclick="confirmExit()" class="px-3 md:px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-all flex items-center gap-2 text-xs md:text-sm">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+         </svg><span class="hidden md:inline">Keluar</span> </button>
+       </div>
+      </div><!-- Progress Bar -->
+      <div class="mt-3 md:mt-4">
+       <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+        <div id="progress-bar" class="progress-bar h-full bg-gradient-to-r from-pink-500 to-purple-500 rounded-full" style="width: 0%"></div>
+       </div>
+      </div>
+     </div><!-- Question Container -->
+     <div id="question-container" class="bg-white/95 backdrop-blur rounded-2xl shadow-xl p-4 md:p-8 mb-3 md:mb-4 animate-fade"><!-- Question content will be inserted here -->
+     </div><!-- TTS Control -->
+     <div class="bg-white/95 backdrop-blur rounded-2xl shadow-xl p-3 md:p-4 mb-3 md:mb-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+      <div class="flex items-center gap-2 md:gap-3">
+       <svg class="w-5 h-5 md:w-6 md:h-6 text-pink-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+       </svg><span class="text-slate-700 font-medium text-sm md:text-base">Dengarkan Soal</span>
+      </div>
+      <div class="flex gap-2 w-full md:w-auto"><button id="speak-btn" onclick="speakQuestion()" class="flex-1 md:flex-none px-4 py-2 md:py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-medium rounded-lg transition-all flex items-center justify-center gap-2 text-sm md:text-base">
+        <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg> Putar </button> <button id="stop-btn" onclick="stopSpeaking()" class="flex-1 md:flex-none px-4 py-2 md:py-2.5 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-all flex items-center justify-center gap-2 text-sm md:text-base">
+        <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+        </svg> Stop </button>
+      </div>
+     </div><!-- Navigation -->
+     <div class="bg-white/95 backdrop-blur rounded-2xl shadow-xl p-3 md:p-4 mb-3 md:mb-4">
+      <div class="flex flex-wrap justify-between items-center gap-3 md:gap-4 mb-3"><button id="prev-btn" onclick="prevQuestion()" class="px-4 md:px-6 py-2.5 md:py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl transition-all flex items-center gap-2 text-sm md:text-base">
+        <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg><span class="hidden md:inline">Sebelumnya</span> <span class="md:hidden">Prev</span> </button>
+       <div class="flex items-center gap-2"><span class="text-slate-600 text-sm md:text-base">Soal</span> <span id="current-question-num" class="text-lg md:text-xl font-bold text-pink-700">1</span> <span class="text-slate-600 text-sm md:text-base">/ 40</span>
+       </div><button id="next-btn" onclick="nextQuestion()" class="px-4 md:px-6 py-2.5 md:py-3 bg-pink-600 hover:bg-pink-700 text-white font-medium rounded-xl transition-all flex items-center gap-2 text-sm md:text-base"> <span class="hidden md:inline">Selanjutnya</span> <span class="md:hidden">Next</span>
+        <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg></button>
+      </div><!-- Quick Navigation -->
+      <div class="border-t pt-3 flex flex-wrap gap-2"><button onclick="showQuestion(0)" class="flex-1 px-3 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 font-medium rounded-lg transition-all text-xs md:text-sm flex items-center justify-center gap-1">
+        <svg class="w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+        </svg> Awal </button> <button onclick="jumpToUnanswered()" class="flex-1 px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-700 font-medium rounded-lg transition-all text-xs md:text-sm flex items-center justify-center gap-1">
+        <svg class="w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg> Belum Dijawab </button> <button onclick="showQuestion(questions.length - 1)" class="flex-1 px-3 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 font-medium rounded-lg transition-all text-xs md:text-sm flex items-center justify-center gap-1"> Akhir 
+        <svg class="w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+        </svg></button>
+      </div>
+     </div><!-- Question Navigator -->
+     <div class="bg-white/95 backdrop-blur rounded-2xl shadow-xl p-3 md:p-4">
+      <p class="text-xs md:text-sm font-medium text-slate-700 mb-3">Navigasi Soal:</p>
+      <div id="question-nav" class="grid grid-cols-10 gap-1.5 md:gap-2"><!-- Question number buttons will be inserted here -->
+      </div><button id="submit-exam-btn" onclick="confirmSubmit()" class="w-full mt-3 md:mt-4 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold rounded-xl shadow-lg transition-all text-sm md:text-base"> Selesai &amp; Kumpulkan Jawaban </button>
+     </div>
+    </div>
+   </div><!-- Confirmation Modal -->
+   <div id="confirm-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-5 md:p-6 max-w-md w-full animate-fade">
+     <div class="text-center">
+      <div class="w-14 h-14 md:w-16 md:h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+       <svg class="w-7 h-7 md:w-8 md:h-8 text-amber-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+       </svg>
+      </div>
+      <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2">Konfirmasi Pengumpulan</h3>
+      <p class="text-sm md:text-base text-slate-600 mb-2">Anda yakin ingin mengumpulkan jawaban?</p>
+      <p id="unanswered-warning" class="text-sm md:text-base text-amber-600 font-medium mb-5 md:mb-6"></p>
+      <div class="flex gap-3"><button onclick="closeModal()" class="flex-1 py-2.5 md:py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl transition-all text-sm md:text-base"> Kembali </button> <button onclick="submitExam()" class="flex-1 py-2.5 md:py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-xl transition-all text-sm md:text-base"> Ya, Kumpulkan </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Exit Confirmation Modal -->
+   <div id="exit-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-5 md:p-6 max-w-md w-full animate-fade">
+     <div class="text-center">
+      <div class="w-14 h-14 md:w-16 md:h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+       <svg class="w-7 h-7 md:w-8 md:h-8 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+       </svg>
+      </div>
+      <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-2">Keluar dari Ujian?</h3>
+      <p class="text-sm md:text-base text-slate-600 mb-2">Anda yakin ingin keluar?</p>
+      <p class="text-sm md:text-base text-red-600 font-medium mb-5 md:mb-6">⚠️ Semua jawaban Anda akan hilang dan tidak tersimpan!</p>
+      <div class="flex gap-3"><button onclick="closeExitModal()" class="flex-1 py-2.5 md:py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl transition-all text-sm md:text-base"> Lanjut Ujian </button> <button onclick="exitToMenu()" class="flex-1 py-2.5 md:py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-xl transition-all text-sm md:text-base"> Ya, Keluar </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Result Page -->
+   <div id="result-page" class="hidden min-h-full p-3 md:p-4 overflow-auto">
+    <div class="max-w-4xl mx-auto"><!-- Certificate (shown immediately) -->
+     <div id="certificate-container" class="mb-4 md:mb-6">
+      <div id="certificate" class="certificate bg-white rounded-xl shadow-2xl p-4 md:p-8 lg:p-12 animate-fade">
+       <div class="text-center relative z-10"><!-- Decorative Elements -->
+        <div class="absolute top-0 left-0 w-12 h-12 md:w-20 md:h-20 opacity-10">
+         <svg viewbox="0 0 100 100" class="w-full h-full text-amber-600"><path fill="currentColor" d="M50 0L61 39L100 50L61 61L50 100L39 61L0 50L39 39Z" />
+         </svg>
+        </div>
+        <div class="absolute top-0 right-0 w-12 h-12 md:w-20 md:h-20 opacity-10">
+         <svg viewbox="0 0 100 100" class="w-full h-full text-amber-600"><path fill="currentColor" d="M50 0L61 39L100 50L61 61L50 100L39 61L0 50L39 39Z" />
+         </svg>
+        </div><!-- Header -->
+        <div class="mb-3 md:mb-6">
+         <p class="text-xs tracking-widest text-slate-500 uppercase mb-1 md:mb-2">Sertifikat Kompetensi</p>
+         <h1 class="font-serif text-2xl md:text-4xl lg:text-5xl font-bold gold-text mb-2">SERTIFIKAT</h1>
+         <div class="flex items-center justify-center gap-2 md:gap-4">
+          <div class="h-px w-8 md:w-16 bg-gradient-to-r from-transparent to-amber-400"></div>
+          <svg class="w-4 h-4 md:w-6 md:h-6 text-amber-500" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <div class="h-px w-8 md:w-16 bg-gradient-to-l from-transparent to-amber-400"></div>
+         </div>
+        </div><!-- Certificate Body -->
+        <p class="text-xs md:text-base text-slate-600 mb-2 md:mb-4">Diberikan kepada:</p>
+        <h2 id="cert-student-name" class="font-serif text-xl md:text-3xl lg:text-4xl font-bold text-slate-800 mb-1 md:mb-2"></h2>
+        <p id="cert-student-class" class="text-sm md:text-lg text-slate-600 mb-3 md:mb-6"></p>
+        <p class="text-xs md:text-base text-slate-600 mb-1 md:mb-2">Telah menyelesaikan</p>
+        <h3 class="text-base md:text-xl font-semibold text-pink-800 mb-1">Ujian Bahasa Inggris Kelas XII SMK</h3>
+        <p id="cert-major" class="text-sm md:text-lg text-slate-700 mb-3 md:mb-6"></p><!-- Score Display -->
+        <div class="inline-block bg-gradient-to-r from-amber-50 to-yellow-50 border-2 border-amber-300 rounded-xl px-5 md:px-8 py-2.5 md:py-4 mb-3 md:mb-6">
+         <p class="text-xs text-amber-700 mb-0.5 md:mb-1">Nilai yang Diperoleh</p>
+         <p id="cert-score" class="text-3xl md:text-5xl font-bold text-amber-600"></p>
+        </div>
+        <div class="mb-4 md:mb-8"><span id="cert-status" class="inline-block px-4 md:px-6 py-1.5 md:py-2 text-sm md:text-lg font-bold rounded-full border-2"></span>
+        </div><!-- Footer -->
+        <div class="border-t-2 border-dashed border-amber-200 pt-3 md:pt-6 mt-3 md:mt-6">
+         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6 items-end text-xs md:text-base">
+          <div class="text-center">
+           <p id="cert-school" class="font-medium text-slate-700"></p>
+           <p class="text-xs text-slate-500">Sekolah</p>
+          </div>
+          <div class="text-center">
+           <div class="stamp inline-block mb-2">
+            <svg class="w-7 h-7 md:w-10 md:h-10 text-pink-800" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+           </div>
+           <p id="cert-date" class="text-xs text-slate-600"></p>
+          </div>
+          <div class="text-center">
+           <p id="cert-teacher" class="font-medium text-slate-700"></p>
+           <p class="text-xs text-slate-500">Guru Mata Pelajaran</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Print Button -->
+      <div class="text-center mt-3 md:mt-6 no-print"><button onclick="window.print()" class="w-full md:w-auto px-5 md:px-8 py-3 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white text-sm md:text-base font-semibold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 mx-auto mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg> 📸 Screenshot/Cetak Sertifikat </button>
+       <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs md:text-sm text-amber-800">
+        <p class="font-semibold mb-1">📸 Cara Screenshot:</p>
+        <p><strong>Windows:</strong> Tekan Windows + Shift + S</p>
+        <p><strong>Mac:</strong> Tekan Command + Shift + 4</p>
+        <p><strong>Android:</strong> Tekan tombol Power + Volume Down</p>
+        <p><strong>iPhone:</strong> Tekan tombol Side + Volume Up</p>
+       </div>
+      </div>
+     </div><!-- Result Summary Card -->
+     <div id="result-card" class="bg-white/95 backdrop-blur rounded-2xl shadow-xl p-5 md:p-8 mb-3 md:mb-4 animate-fade">
+      <div class="text-center">
+       <div id="result-icon" class="w-16 h-16 md:w-24 md:h-24 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6"><!-- Icon will be inserted based on result -->
+       </div>
+       <h2 id="result-title" class="text-xl md:text-3xl font-bold mb-2"></h2>
+       <p id="result-subtitle" class="text-sm md:text-lg text-slate-600 mb-4 md:mb-6"></p>
+       <div class="grid grid-cols-3 gap-2 md:gap-4 mb-4 md:mb-8">
+        <div class="bg-slate-50 rounded-xl p-3 md:p-4">
+         <div id="result-score" class="text-2xl md:text-3xl font-bold text-pink-700"></div>
+         <div class="text-xs md:text-sm text-slate-600">
+          Nilai
+         </div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 md:p-4">
+         <div id="result-correct" class="text-2xl md:text-3xl font-bold text-green-700"></div>
+         <div class="text-xs md:text-sm text-slate-600">
+          Benar
+         </div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 md:p-4">
+         <div id="result-wrong" class="text-2xl md:text-3xl font-bold text-red-600"></div>
+         <div class="text-xs md:text-sm text-slate-600">
+          Salah
+         </div>
+        </div>
+       </div>
+       <div id="result-message" class="p-3 md:p-4 rounded-xl mb-4 md:mb-6 text-xs md:text-base"></div>
+      </div>
+     </div><!-- Action Buttons (Always Shown) -->
+     <div class="flex flex-col md:flex-row gap-3 justify-center"><button onclick="returnToMenu()" class="w-full md:w-auto px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-slate-600 to-slate-700 hover:from-slate-700 hover:to-slate-800 text-white font-semibold text-sm md:text-lg rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+       </svg> Kembali ke Menu Utama </button> <button id="retry-btn" onclick="retryExam()" class="w-full md:w-auto px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-semibold text-sm md:text-lg rounded-xl shadow-lg transition-all"> <span id="retry-text">🔄 Remedial - Ulangi Ujian</span> </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      school_name: 'SMK Negeri 1 Indonesia',
+      teacher_name: 'Dra. Siti Aminah, M.Pd',
+      exam_title: 'Ujian Bahasa Inggris Kelas XII SMK',
+      primary_color: '#db2777',
+      secondary_color: '#ec4899',
+      accent_color: '#f59e0b',
+      bg_color: '#831843',
+      text_color: '#1e293b'
+    };
+
+    let config = { ...defaultConfig };
+    let studentData = {};
+    let currentQuestion = 0;
+    let answers = {};
+    let timerInterval = null;
+    let timeRemaining = 90 * 60;
+    let examStartTime = null;
+
+    // Questions for Fashion, Beauty, and Culinary majors
+    const questions = [
+      // Fashion Design Section (Questions 1-10)
+      {
+        passage: `<div class="reading-passage p-4 md:p-5 rounded-xl mb-4 md:mb-6">
+          <p class="text-xs md:text-sm font-semibold text-pink-700 mb-3">👗 Text for Questions 1-5: Fashion Design</p>
+          <h3 class="font-bold text-slate-800 mb-3 text-sm md:text-base">Sustainable Fashion: The Future of Design</h3>
+          <div class="text-slate-700 space-y-2 md:space-y-3 text-xs md:text-sm leading-relaxed">
+            <p>Sustainable fashion is becoming increasingly important in the modern fashion industry. As consumers become more aware of environmental issues, fashion designers must adapt their practices to create eco-friendly clothing.</p>
+            <p><strong>Key principles of sustainable fashion include:</strong></p>
+            <p>1. <strong>Using organic materials:</strong> Designers choose natural fabrics like organic cotton, bamboo, and hemp instead of synthetic materials that harm the environment.</p>
+            <p>2. <strong>Reducing waste:</strong> Zero-waste pattern cutting techniques help minimize fabric waste during production.</p>
+            <p>3. <strong>Ethical production:</strong> Ensuring fair wages and safe working conditions for garment workers.</p>
+            <p>4. <strong>Timeless design:</strong> Creating classic pieces that last longer rather than fast fashion trends.</p>
+            <p>Many fashion schools now incorporate sustainable design into their curriculum, teaching students how to create beautiful garments while protecting the planet.</p>
+          </div>
+        </div>`,
+        question: "What is the main topic of the passage?",
+        options: [
+          "A. Fast fashion trends",
+          "B. Sustainable fashion practices",
+          "C. Fashion history",
+          "D. Fashion marketing",
+          "E. Fashion photography"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "Which material is mentioned as sustainable?",
+        options: [
+          "A. Polyester",
+          "B. Nylon",
+          "C. Organic cotton",
+          "D. Acrylic",
+          "E. Spandex"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "What is 'zero-waste pattern cutting'?",
+        options: [
+          "A. Cutting fabric quickly",
+          "B. A technique to minimize fabric waste",
+          "C. Using cheap fabric",
+          "D. Cutting without scissors",
+          "E. Making small clothes"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "According to the text, what should fashion designers create?",
+        options: [
+          "A. Only expensive clothes",
+          "B. Fast fashion items",
+          "C. Timeless, classic pieces",
+          "D. Plastic accessories",
+          "E. Disposable garments"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "What do fashion schools now teach students?",
+        options: [
+          "A. How to waste materials",
+          "B. Only traditional methods",
+          "C. How to copy designs",
+          "D. Sustainable design practices",
+          "E. Fast production techniques"
+        ],
+        answer: 3
+      },
+
+      // Beauty & Cosmetology Section (Questions 6-10)
+      {
+        passage: `<div class="reading-passage p-4 md:p-5 rounded-xl mb-4 md:mb-6">
+          <p class="text-xs md:text-sm font-semibold text-pink-700 mb-3">💄 Text for Questions 6-10: Beauty & Cosmetology</p>
+          <h3 class="font-bold text-slate-800 mb-3 text-sm md:text-base">Professional Skin Care in the Beauty Industry</h3>
+          <div class="text-slate-700 space-y-2 md:space-y-3 text-xs md:text-sm leading-relaxed">
+            <p>Professional skin care is an essential part of the beauty industry. Beauticians must understand different skin types and appropriate treatments to provide the best service to their clients.</p>
+            <p><strong>The main skin types are:</strong></p>
+            <p>• <strong>Normal skin:</strong> Balanced, not too oily or dry, with small pores.</p>
+            <p>• <strong>Oily skin:</strong> Produces excess sebum, appears shiny, with larger pores.</p>
+            <p>• <strong>Dry skin:</strong> Feels tight, may flake, produces less natural oil.</p>
+            <p>• <strong>Combination skin:</strong> Oily in T-zone (forehead, nose, chin), normal or dry elsewhere.</p>
+            <p>• <strong>Sensitive skin:</strong> Easily irritated, may turn red or itch with certain products.</p>
+            <p>Professional beauticians must perform a thorough skin analysis before recommending treatments or products. They should also advise clients on proper daily skin care routines including cleansing, toning, moisturizing, and sun protection.</p>
+          </div>
+        </div>`,
+        question: "What must beauticians understand according to the text?",
+        options: [
+          "A. Only makeup application",
+          "B. Different skin types and treatments",
+          "C. Only hair styling",
+          "D. Fashion trends",
+          "E. Only nail art"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "Which skin type produces excess sebum?",
+        options: [
+          "A. Normal skin",
+          "B. Dry skin",
+          "C. Oily skin",
+          "D. Sensitive skin",
+          "E. All skin types"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "What is the T-zone?",
+        options: [
+          "A. The entire face",
+          "B. Forehead, nose, and chin",
+          "C. Only the cheeks",
+          "D. The neck area",
+          "E. The eye area"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "What should beauticians do before recommending treatments?",
+        options: [
+          "A. Sell products immediately",
+          "B. Perform a skin analysis",
+          "C. Apply makeup",
+          "D. Cut hair",
+          "E. Do nothing"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "Which is NOT mentioned as part of daily skin care routine?",
+        options: [
+          "A. Cleansing",
+          "B. Toning",
+          "C. Moisturizing",
+          "D. Sun protection",
+          "E. Hair washing"
+        ],
+        answer: 4
+      },
+
+      // Culinary Arts Section (Questions 11-15)
+      {
+        passage: `<div class="reading-passage p-4 md:p-5 rounded-xl mb-4 md:mb-6">
+          <p class="text-xs md:text-sm font-semibold text-pink-700 mb-3">🍳 Text for Questions 11-15: Culinary Arts</p>
+          <h3 class="font-bold text-slate-800 mb-3 text-sm md:text-base">Food Safety and Hygiene in Professional Kitchens</h3>
+          <div class="text-slate-700 space-y-2 md:space-y-3 text-xs md:text-sm leading-relaxed">
+            <p>Food safety and hygiene are critical in professional cooking. Chefs and culinary students must follow strict guidelines to prevent foodborne illnesses and ensure customer safety.</p>
+            <p><strong>Important food safety practices include:</strong></p>
+            <p>1. <strong>Personal hygiene:</strong> Washing hands frequently, wearing clean uniforms, and tying back hair.</p>
+            <p>2. <strong>Cross-contamination prevention:</strong> Using separate cutting boards for raw meat, vegetables, and cooked food.</p>
+            <p>3. <strong>Temperature control:</strong> Keeping hot food hot (above 60°C) and cold food cold (below 5°C).</p>
+            <p>4. <strong>Proper storage:</strong> Storing raw meat below cooked food in refrigerators to prevent drips.</p>
+            <p>5. <strong>Cooking temperatures:</strong> Ensuring meat is cooked to safe internal temperatures to kill bacteria.</p>
+            <p>Professional kitchens must also maintain clean work surfaces, regularly sanitize equipment, and follow proper waste disposal procedures. These practices protect both customers and kitchen staff.</p>
+          </div>
+        </div>`,
+        question: "What is the main topic of this text?",
+        options: [
+          "A. How to cook delicious food",
+          "B. Food safety and hygiene",
+          "C. Restaurant decoration",
+          "D. Menu planning",
+          "E. Food presentation"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "What temperature should hot food be kept at?",
+        options: [
+          "A. Above 60°C",
+          "B. Below 5°C",
+          "C. Room temperature",
+          "D. Exactly 30°C",
+          "E. Any temperature"
+        ],
+        answer: 0
+      },
+      {
+        passage: null,
+        question: "Why should separate cutting boards be used?",
+        options: [
+          "A. To save time",
+          "B. To prevent cross-contamination",
+          "C. They look better",
+          "D. It's cheaper",
+          "E. It's easier"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "Where should raw meat be stored in a refrigerator?",
+        options: [
+          "A. On the top shelf",
+          "B. Below cooked food",
+          "C. Next to vegetables",
+          "D. Outside the refrigerator",
+          "E. In the freezer only"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "Why is cooking meat to safe temperatures important?",
+        options: [
+          "A. To make it taste better",
+          "B. To kill bacteria",
+          "C. To save energy",
+          "D. To make it look good",
+          "E. To cook faster"
+        ],
+        answer: 1
+      },
+
+      // Fashion Career & Interview (Questions 16-20)
+      {
+        passage: `<div class="reading-passage p-4 md:p-5 rounded-xl mb-4 md:mb-6">
+          <p class="text-xs md:text-sm font-semibold text-pink-700 mb-3">💼 Text for Questions 16-20: Career Interview</p>
+          <h3 class="font-bold text-slate-800 mb-3 text-sm md:text-base">Job Interview at Fashion Boutique</h3>
+          <div class="text-slate-700 space-y-2 text-xs md:text-sm leading-relaxed">
+            <p><strong>Manager:</strong> Good morning. Please tell me about your experience in fashion.</p>
+            <p><strong>Applicant:</strong> Good morning. I graduated from SMK with a major in Fashion Design. During my studies, I learned pattern making, sewing techniques, and fashion illustration. I also completed a three-month internship at a local boutique where I assisted with custom dress orders.</p>
+            <p><strong>Manager:</strong> What skills do you think are most important for a fashion designer?</p>
+            <p><strong>Applicant:</strong> I believe creativity is essential, but attention to detail is equally important. A designer must be able to visualize concepts and execute them precisely. Good communication skills are also vital when working with clients to understand their needs.</p>
+            <p><strong>Manager:</strong> Can you describe a challenging project you've completed?</p>
+            <p><strong>Applicant:</strong> During my internship, I was asked to create a wedding dress for a client with a limited budget. I had to find cost-effective materials without compromising quality. I researched alternatives and created a beautiful design using affordable silk-blend fabric. The client was very satisfied.</p>
+            <p><strong>Manager:</strong> Excellent. Do you have a portfolio we could review?</p>
+            <p><strong>Applicant:</strong> Yes, I've brought my portfolio with sketches and photos of garments I've created.</p>
+          </div>
+        </div>`,
+        question: "What is the applicant's educational background?",
+        options: [
+          "A. University degree",
+          "B. SMK with Fashion Design major",
+          "C. Online course",
+          "D. Self-taught",
+          "E. High school only"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "How long was the applicant's internship?",
+        options: [
+          "A. One month",
+          "B. Two months",
+          "C. Three months",
+          "D. Six months",
+          "E. One year"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "According to the applicant, what skills are most important for a designer?",
+        options: [
+          "A. Only creativity",
+          "B. Only sewing skills",
+          "C. Creativity, attention to detail, and communication",
+          "D. Only computer skills",
+          "E. Only drawing skills"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "What was challenging about the wedding dress project?",
+        options: [
+          "A. Finding the client",
+          "B. Limited time",
+          "C. Limited budget",
+          "D. Wrong measurements",
+          "E. No fabric available"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "What did the applicant bring to the interview?",
+        options: [
+          "A. Resume only",
+          "B. Certificates only",
+          "C. References only",
+          "D. A portfolio",
+          "E. Nothing"
+        ],
+        answer: 3
+      },
+
+      // Beauty Salon Services (Questions 21-25)
+      {
+        passage: `<div class="reading-passage p-4 md:p-5 rounded-xl mb-4 md:mb-6">
+          <p class="text-xs md:text-sm font-semibold text-pink-700 mb-3">✨ Text for Questions 21-25: Beauty Services</p>
+          <h3 class="font-bold text-slate-800 mb-3 text-sm md:text-base">Popular Beauty Treatments</h3>
+          <div class="text-slate-700 space-y-2 md:space-y-3 text-xs md:text-sm leading-relaxed">
+            <p>Modern beauty salons offer various treatments to enhance appearance and promote relaxation. Here are some popular services:</p>
+            <p><strong>1. Facial Treatments:</strong> Deep cleansing, exfoliation, and masks tailored to skin type. Facials improve skin texture, reduce acne, and provide a healthy glow.</p>
+            <p><strong>2. Hair Treatments:</strong> Including hair masks, keratin treatments, and scalp massages. These services repair damage, add shine, and promote healthy hair growth.</p>
+            <p><strong>3. Manicures and Pedicures:</strong> Nail care services including shaping, cuticle treatment, and polish application. These treatments keep hands and feet looking neat and well-groomed.</p>
+            <p><strong>4. Makeup Services:</strong> Professional makeup application for special events like weddings, parties, or photo shoots. Makeup artists enhance natural features using appropriate techniques and products.</p>
+            <p><strong>5. Body Treatments:</strong> Such as body scrubs and massages that exfoliate skin and promote relaxation.</p>
+            <p>Beauty professionals must stay updated on the latest trends and techniques to provide high-quality services that meet client expectations.</p>
+          </div>
+        </div>`,
+        question: "What do facial treatments improve?",
+        options: [
+          "A. Only hair growth",
+          "B. Skin texture and reduces acne",
+          "C. Nail strength",
+          "D. Eyesight",
+          "E. Voice quality"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "What is included in nail care services?",
+        options: [
+          "A. Only cutting nails",
+          "B. Shaping, cuticle treatment, and polish",
+          "C. Only polishing",
+          "D. Only painting",
+          "E. Nothing"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "When would someone need professional makeup services?",
+        options: [
+          "A. Every day",
+          "B. Never",
+          "C. For special events like weddings",
+          "D. Only at night",
+          "E. Only in summer"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "What do hair treatments do?",
+        options: [
+          "A. Damage hair",
+          "B. Change hair color permanently",
+          "C. Repair damage and add shine",
+          "D. Remove all hair",
+          "E. Make hair fall out"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "Why must beauty professionals stay updated?",
+        options: [
+          "A. To waste time",
+          "B. To meet client expectations with quality services",
+          "C. To charge more money",
+          "D. Because it's required by law",
+          "E. To compete unfairly"
+        ],
+        answer: 1
+      },
+
+      // Culinary Techniques (Questions 26-30)
+      {
+        passage: `<div class="reading-passage p-4 md:p-5 rounded-xl mb-4 md:mb-6">
+          <p class="text-xs md:text-sm font-semibold text-pink-700 mb-3">🔪 Text for Questions 26-30: Cooking Techniques</p>
+          <h3 class="font-bold text-slate-800 mb-3 text-sm md:text-base">Basic Cooking Methods Every Chef Should Know</h3>
+          <div class="text-slate-700 space-y-2 md:space-y-3 text-xs md:text-sm leading-relaxed">
+            <p>Professional chefs use various cooking methods to prepare delicious dishes. Understanding these techniques is essential for culinary students.</p>
+            <p><strong>Dry Heat Methods:</strong></p>
+            <p>• <strong>Grilling:</strong> Cooking food over direct heat, creating characteristic grill marks and smoky flavor.</p>
+            <p>• <strong>Roasting:</strong> Cooking in an oven using dry heat, perfect for meats and vegetables.</p>
+            <p>• <strong>Baking:</strong> Using dry heat in an oven, typically for bread, pastries, and cakes.</p>
+            <p><strong>Moist Heat Methods:</strong></p>
+            <p>• <strong>Boiling:</strong> Cooking in water at 100°C, used for pasta, vegetables, and eggs.</p>
+            <p>• <strong>Steaming:</strong> Cooking with steam, which preserves nutrients and natural flavors.</p>
+            <p>• <strong>Poaching:</strong> Gently cooking in simmering liquid, ideal for delicate foods like fish and eggs.</p>
+            <p><strong>Combination Methods:</strong></p>
+            <p>• <strong>Braising:</strong> Browning food first, then cooking slowly in liquid. Great for tough cuts of meat.</p>
+            <p>• <strong>Stewing:</strong> Similar to braising but with smaller pieces and more liquid.</p>
+          </div>
+        </div>`,
+        question: "Which cooking method uses direct heat and creates grill marks?",
+        options: [
+          "A. Boiling",
+          "B. Steaming",
+          "C. Grilling",
+          "D. Poaching",
+          "E. Baking"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "What temperature is boiling water?",
+        options: [
+          "A. 50°C",
+          "B. 75°C",
+          "C. 100°C",
+          "D. 150°C",
+          "E. 200°C"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "Which cooking method preserves nutrients best?",
+        options: [
+          "A. Deep frying",
+          "B. Steaming",
+          "C. Grilling at high heat",
+          "D. Boiling for long time",
+          "E. Burning"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "What is braising?",
+        options: [
+          "A. Only boiling",
+          "B. Only roasting",
+          "C. Browning first, then cooking in liquid",
+          "D. Deep frying",
+          "E. Raw preparation"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "Which method is ideal for delicate foods like fish?",
+        options: [
+          "A. Deep frying",
+          "B. Grilling at high heat",
+          "C. Poaching",
+          "D. Boiling rapidly",
+          "E. Burning"
+        ],
+        answer: 2
+      },
+
+      // Grammar & Vocabulary (Questions 31-35)
+      {
+        passage: `<div class="bg-purple-50 p-4 md:p-5 rounded-xl mb-4 md:mb-6">
+          <p class="text-xs md:text-sm font-semibold text-purple-700 mb-3">📝 Grammar & Vocabulary (Questions 31-35)</p>
+          <p class="text-slate-600 text-xs md:text-sm">Choose the best answer.</p>
+        </div>`,
+        question: "The dress _____ by the designer last week.",
+        options: [
+          "A. is creating",
+          "B. was created",
+          "C. creates",
+          "D. creating",
+          "E. create"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "She is very good _____ cutting hair.",
+        options: [
+          "A. in",
+          "B. on",
+          "C. at",
+          "D. for",
+          "E. with"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "The chef suggested that we _____ fresh ingredients.",
+        options: [
+          "A. uses",
+          "B. used",
+          "C. use",
+          "D. using",
+          "E. to use"
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "If I _____ more time, I would make a more elaborate design.",
+        options: [
+          "A. have",
+          "B. had",
+          "C. has",
+          "D. having",
+          "E. will have"
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "Neither the fabric _____ the thread was suitable for this project.",
+        options: [
+          "A. or",
+          "B. nor",
+          "C. and",
+          "D. but",
+          "E. so"
+        ],
+        answer: 1
+      },
+
+      // Professional Communication (Questions 36-40)
+      {
+        passage: `<div class="reading-passage p-4 md:p-5 rounded-xl mb-4 md:mb-6">
+          <p class="text-xs md:text-sm font-semibold text-pink-700 mb-3">💬 Dialogue for Questions 36-38</p>
+          <div class="text-slate-700 space-y-2 text-xs md:text-sm leading-relaxed">
+            <p><strong>Customer:</strong> Excuse me, I need a dress for my graduation ceremony next month.</p>
+            <p><strong>Designer:</strong> Congratulations! _____ (36) _____</p>
+            <p><strong>Customer:</strong> I prefer something elegant but not too formal.</p>
+            <p><strong>Designer:</strong> _____ (37) _____ We could use flowing fabric like chiffon or silk.</p>
+            <p><strong>Customer:</strong> That sounds perfect. How long will it take?</p>
+            <p><strong>Designer:</strong> _____ (38) _____</p>
+          </div>
+        </div>`,
+        question: "What is the best response for blank (36)?",
+        options: [
+          "A. I don't care about your graduation.",
+          "B. What style are you looking for?",
+          "C. We don't make dresses.",
+          "D. Come back next year.",
+          "E. That's impossible."
+        ],
+        answer: 1
+      },
+      {
+        passage: null,
+        question: "What is the best response for blank (37)?",
+        options: [
+          "A. I don't know anything about fashion.",
+          "B. That's a terrible idea.",
+          "C. I have some great ideas for an elegant design.",
+          "D. Go to another store.",
+          "E. Elegant dresses don't exist."
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "What is the best response for blank (38)?",
+        options: [
+          "A. Never.",
+          "B. I won't make it.",
+          "C. Usually about two weeks for a custom dress.",
+          "D. Maybe in 10 years.",
+          "E. I don't know and don't care."
+        ],
+        answer: 2
+      },
+      {
+        passage: `<div class="reading-passage p-4 md:p-5 rounded-xl mb-4 md:mb-6">
+          <p class="text-xs md:text-sm font-semibold text-pink-700 mb-3">💬 Questions 39-40</p>
+          <div class="text-slate-700 space-y-2 text-xs md:text-sm leading-relaxed">
+            <p><strong>Client:</strong> I have sensitive skin. What products do you recommend?</p>
+            <p><strong>Beautician:</strong> _____ (39) _____</p>
+            <p><strong>Client:</strong> Should I avoid any particular ingredients?</p>
+            <p><strong>Beautician:</strong> _____ (40) _____</p>
+          </div>
+        </div>`,
+        question: "What is the best response for blank (39)?",
+        options: [
+          "A. Use any product.",
+          "B. All products are the same.",
+          "C. I recommend hypoallergenic products without harsh chemicals.",
+          "D. I don't know about skin care.",
+          "E. Just use soap."
+        ],
+        answer: 2
+      },
+      {
+        passage: null,
+        question: "What is the best response for blank (40)?",
+        options: [
+          "A. No, use everything.",
+          "B. It doesn't matter.",
+          "C. Yes, avoid fragrances, alcohol, and harsh exfoliants.",
+          "D. I have no idea.",
+          "E. Buy expensive products only."
+        ],
+        answer: 2
+      }
+    ];
+
+    const elementHandler = {
+      defaultConfig: defaultConfig,
+      onConfigChange: async (newConfig) => {
+        config = { ...config, ...newConfig };
+        updateUI();
+      },
+      mapToCapabilities: (cfg) => ({
+        recolorables: [
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (v) => { cfg.primary_color = v; if(window.elementSdk)window.elementSdk.setConfig({ primary_color: v }); }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (v) => { cfg.secondary_color = v; if(window.elementSdk)window.elementSdk.setConfig({ secondary_color: v }); }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (v) => { cfg.accent_color = v; if(window.elementSdk)window.elementSdk.setConfig({ accent_color: v }); }
+          },
+          {
+            get: () => cfg.bg_color || defaultConfig.bg_color,
+            set: (v) => { cfg.bg_color = v; if(window.elementSdk)window.elementSdk.setConfig({ bg_color: v }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (v) => { cfg.text_color = v; if(window.elementSdk)window.elementSdk.setConfig({ text_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (cfg) => new Map([
+        ['school_name', cfg.school_name || defaultConfig.school_name],
+        ['teacher_name', cfg.teacher_name || defaultConfig.teacher_name],
+        ['exam_title', cfg.exam_title || defaultConfig.exam_title]
+      ])
+    };
+
+    if (window.elementSdk) {
+      window.elementSdk.init(elementHandler);
+      config = window.elementSdk.config || defaultConfig;
+    }
+
+    function updateUI() {
+      const mainTitle = document.getElementById('main-title');
+      if (mainTitle) mainTitle.textContent = config.exam_title || defaultConfig.exam_title;
+    }
+
+    function startExam() {
+      const name = document.getElementById('student-name').value.trim();
+      const studentClass = document.getElementById('student-class').value.trim();
+      const number = document.getElementById('student-number').value;
+      const major = document.getElementById('student-major').value;
+      const schoolName = document.getElementById('school-name').value.trim();
+      const teacherName = document.getElementById('teacher-name').value.trim();
+
+      if (!name || !studentClass || !number || !major || !schoolName || !teacherName) {
+        const messages = {
+          'student-name': 'Silakan masukkan nama lengkap Anda',
+          'student-class': 'Silakan masukkan kelas Anda',
+          'student-number': 'Silakan masukkan nomor absen Anda',
+          'student-major': 'Silakan pilih kompetensi keahlian Anda',
+          'school-name': 'Silakan masukkan nama sekolah Anda',
+          'teacher-name': 'Silakan masukkan nama guru mata pelajaran'
+        };
+        
+        for (let [id, msg] of Object.entries(messages)) {
+          if (!document.getElementById(id).value) {
+            showInlineMessage(id, msg);
+            return;
+          }
+        }
+        return;
+      }
+
+      studentData = { name, class: studentClass, number, major, school: schoolName, teacher: teacherName };
+      examStartTime = new Date();
+      
+      document.getElementById('landing-page').classList.add('hidden');
+      document.getElementById('exam-page').classList.remove('hidden');
+      document.getElementById('exam-student-name').textContent = studentData.name;
+      document.getElementById('exam-student-class').textContent = `${studentData.class} - No. ${studentData.number}`;
+      
+      initQuestionNav();
+      showQuestion(0);
+      startTimer();
+    }
+
+    function showInlineMessage(inputId, message) {
+      const input = document.getElementById(inputId);
+      const existingMsg = input.parentElement.querySelector('.error-message');
+      if (existingMsg) existingMsg.remove();
+      
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'error-message text-red-500 text-xs md:text-sm mt-1';
+      msgDiv.textContent = message;
+      input.parentElement.appendChild(msgDiv);
+      input.classList.add('border-red-500');
+      
+      setTimeout(() => {
+        msgDiv.remove();
+        input.classList.remove('border-red-500');
+      }, 3000);
+    }
+
+    function initQuestionNav() {
+      const nav = document.getElementById('question-nav');
+      nav.innerHTML = '';
+      for (let i = 0; i < questions.length; i++) {
+        const btn = document.createElement('button');
+        btn.id = `nav-btn-${i}`;
+        btn.className = 'w-full aspect-square rounded-lg text-xs md:text-sm font-medium transition-all bg-slate-100 hover:bg-slate-200 text-slate-700';
+        btn.textContent = i + 1;
+        btn.onclick = () => showQuestion(i);
+        nav.appendChild(btn);
+      }
+    }
+
+    function showQuestion(index) {
+      stopSpeaking();
+      currentQuestion = index;
+      const q = questions[index];
+      const container = document.getElementById('question-container');
+      
+      let passageHTML = q.passage || '';
+      let optionsHTML = q.options.map((opt, i) => {
+        let className = 'option-btn w-full text-left p-3 md:p-4 rounded-xl border-2 transition-all text-sm md:text-base ';
+        className += answers[index] === i ? 'selected bg-pink-50 border-pink-500 text-pink-800' : 'bg-white border-slate-200 hover:border-pink-300 text-slate-700';
+        return `<button class="${className}" onclick="selectAnswer(${i})">${opt}</button>`;
+      }).join('');
+      
+      container.innerHTML = `
+        ${passageHTML}
+        <div class="mb-4 md:mb-6">
+          <span class="inline-block px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-xs md:text-sm font-medium mb-3">
+            Soal ${index + 1} dari 40
+          </span>
+          <h3 class="text-base md:text-lg font-semibold text-slate-800">${q.question}</h3>
+        </div>
+        <div class="space-y-2 md:space-y-3">${optionsHTML}</div>
+      `;
+      
+      document.getElementById('current-question-num').textContent = index + 1;
+      updateNavButtons();
+      updateProgress();
+    }
+
+    function selectAnswer(optionIndex) {
+      answers[currentQuestion] = optionIndex;
+      showQuestion(currentQuestion);
+      updateAnsweredCount();
+    }
+
+    function updateNavButtons() {
+      for (let i = 0; i < questions.length; i++) {
+        const btn = document.getElementById(`nav-btn-${i}`);
+        if (i === currentQuestion) {
+          btn.className = 'w-full aspect-square rounded-lg text-xs md:text-sm font-medium transition-all bg-pink-600 text-white ring-2 ring-pink-300';
+        } else if (answers[i] !== undefined) {
+          btn.className = 'w-full aspect-square rounded-lg text-xs md:text-sm font-medium transition-all bg-green-500 text-white';
+        } else {
+          btn.className = 'w-full aspect-square rounded-lg text-xs md:text-sm font-medium transition-all bg-slate-100 hover:bg-slate-200 text-slate-700';
+        }
+      }
+      document.getElementById('prev-btn').disabled = currentQuestion === 0;
+      document.getElementById('prev-btn').classList.toggle('opacity-50', currentQuestion === 0);
+    }
+
+    function updateProgress() {
+      document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+    }
+
+    function updateAnsweredCount() {
+      document.getElementById('answered-count').textContent = Object.keys(answers).length;
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) showQuestion(currentQuestion - 1);
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < questions.length - 1) showQuestion(currentQuestion + 1);
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerDisplay();
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeRemaining / 60);
+      const seconds = timeRemaining % 60;
+      document.getElementById('timer').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      if (timeRemaining <= 300) document.getElementById('timer').classList.add('text-red-600');
+    }
+
+    function confirmSubmit() {
+      const unanswered = questions.length - Object.keys(answers).length;
+      document.getElementById('unanswered-warning').textContent = unanswered > 0 ? 
+        `⚠️ Masih ada ${unanswered} soal yang belum dijawab!` : '✅ Semua soal sudah dijawab.';
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function confirmExit() {
+      document.getElementById('exit-modal').classList.remove('hidden');
+    }
+
+    function closeExitModal() {
+      document.getElementById('exit-modal').classList.add('hidden');
+    }
+
+    function exitToMenu() {
+      clearInterval(timerInterval);
+      stopSpeaking();
+      closeExitModal();
+      resetExam();
+      document.getElementById('exam-page').classList.add('hidden');
+      document.getElementById('landing-page').classList.remove('hidden');
+    }
+
+    function returnToMenu() {
+      resetExam();
+      document.getElementById('result-page').classList.add('hidden');
+      document.getElementById('landing-page').classList.remove('hidden');
+    }
+
+    function resetExam() {
+      currentQuestion = 0;
+      answers = {};
+      timeRemaining = 90 * 60;
+      if (timerInterval) clearInterval(timerInterval);
+      stopSpeaking();
+      document.getElementById('student-name').value = '';
+      document.getElementById('student-class').value = '';
+      document.getElementById('student-number').value = '';
+      document.getElementById('student-major').value = '';
+      document.getElementById('school-name').value = '';
+      document.getElementById('teacher-name').value = '';
+    }
+
+    function jumpToUnanswered() {
+      for (let i = 0; i < questions.length; i++) {
+        if (answers[i] === undefined) {
+          showQuestion(i);
+          return;
+        }
+      }
+      // If all answered, show message
+      const container = document.getElementById('question-container');
+      const tempMsg = document.createElement('div');
+      tempMsg.className = 'bg-green-50 border border-green-200 rounded-lg p-3 text-green-700 text-sm mb-4';
+      tempMsg.textContent = '✅ Semua soal sudah dijawab!';
+      container.insertBefore(tempMsg, container.firstChild);
+      setTimeout(() => tempMsg.remove(), 2000);
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      closeModal();
+      
+      let correct = 0;
+      for (let i = 0; i < questions.length; i++) {
+        if (answers[i] === questions[i].answer) correct++;
+      }
+      
+      const score = Math.round((correct / questions.length) * 100);
+      const passed = score >= 70;
+      
+      document.getElementById('exam-page').classList.add('hidden');
+      document.getElementById('result-page').classList.remove('hidden');
+      
+      const resultIcon = document.getElementById('result-icon');
+      const resultTitle = document.getElementById('result-title');
+      const resultSubtitle = document.getElementById('result-subtitle');
+      const resultMessage = document.getElementById('result-message');
+      const certStatus = document.getElementById('cert-status');
+      const retryText = document.getElementById('retry-text');
+      
+      if (passed) {
+        resultIcon.className = 'w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 animate-pulse-slow';
+        resultIcon.innerHTML = '<svg class="w-8 h-8 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+        resultTitle.textContent = '🎉 Selamat! Anda KOMPETEN';
+        resultTitle.className = 'text-xl md:text-3xl font-bold text-green-700 mb-2';
+        resultSubtitle.textContent = 'Anda telah berhasil mencapai standar kompetensi';
+        resultMessage.className = 'p-3 md:p-4 rounded-xl mb-4 md:mb-6 bg-green-50 border border-green-200 text-xs md:text-base';
+        resultMessage.innerHTML = '<p class="text-green-700">✅ Nilai Anda memenuhi KKM (70). Silakan screenshot atau cetak sertifikat Anda!</p>';
+        certStatus.className = 'inline-block px-4 md:px-6 py-1.5 md:py-2 text-sm md:text-lg font-bold rounded-full border-2 bg-green-100 text-green-800 border-green-300';
+        certStatus.textContent = score >= 90 ? 'SANGAT KOMPETEN' : 'KOMPETEN';
+        retryText.textContent = '🔄 Ulangi Ujian untuk Nilai Lebih Baik';
+      } else {
+        resultIcon.className = 'w-16 h-16 md:w-24 md:h-24 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6';
+        resultIcon.innerHTML = '<svg class="w-8 h-8 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>';
+        resultTitle.textContent = '📚 Belum Kompeten';
+        resultTitle.className = 'text-xl md:text-3xl font-bold text-amber-700 mb-2';
+        resultSubtitle.textContent = 'Anda perlu belajar lebih giat lagi';
+        resultMessage.className = 'p-3 md:p-4 rounded-xl mb-4 md:mb-6 bg-amber-50 border border-amber-200 text-xs md:text-base';
+        resultMessage.innerHTML = '<p class="text-amber-700">⚠️ Nilai Anda belum mencapai KKM (70). Silakan pelajari kembali materi dan lakukan remedial.</p>';
+        certStatus.className = 'inline-block px-4 md:px-6 py-1.5 md:py-2 text-sm md:text-lg font-bold rounded-full border-2 bg-amber-100 text-amber-800 border-amber-300';
+        certStatus.textContent = 'BELUM KOMPETEN';
+        retryText.textContent = '🔄 Remedial - Ulangi Ujian';
+      }
+      
+      document.getElementById('result-score').textContent = score;
+      document.getElementById('result-correct').textContent = correct;
+      document.getElementById('result-wrong').textContent = questions.length - correct;
+      document.getElementById('cert-student-name').textContent = studentData.name;
+      document.getElementById('cert-student-class').textContent = `Kelas ${studentData.class} - No. Absen ${studentData.number}`;
+      document.getElementById('cert-major').textContent = `Kompetensi Keahlian: ${studentData.major}`;
+      document.getElementById('cert-score').textContent = score;
+      document.getElementById('cert-school').textContent = studentData.school;
+      document.getElementById('cert-teacher').textContent = studentData.teacher;
+      document.getElementById('cert-date').textContent = formatDate(examStartTime);
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    let speechSynthesis = window.speechSynthesis;
+    let currentUtterance = null;
+
+    function speakQuestion() {
+      stopSpeaking();
+      const q = questions[currentQuestion];
+      let passageText = '';
+      if (q.passage) {
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = q.passage;
+        passageText = tempDiv.textContent || tempDiv.innerText || '';
+        passageText = passageText.replace(/👗|💄|🍳|💼|✨|🔪|📝|💬/g, '').trim();
+      }
+      
+      let textToSpeak = `Question number ${currentQuestion + 1}. `;
+      if (passageText) textToSpeak += passageText + ' ';
+      textToSpeak += q.question + ' ';
+      q.options.forEach((opt, i) => {
+        textToSpeak += `Option ${String.fromCharCode(65 + i)}. ${opt.substring(3)} `;
+      });
+      
+      currentUtterance = new SpeechSynthesisUtterance(textToSpeak);
+      currentUtterance.lang = 'en-US';
+      currentUtterance.rate = 0.9;
+      currentUtterance.pitch = 1;
+      
+      const speakBtn = document.getElementById('speak-btn');
+      speakBtn.classList.add('opacity-50');
+      speakBtn.disabled = true;
+      
+      currentUtterance.onend = currentUtterance.onerror = () => {
+        speakBtn.classList.remove('opacity-50');
+        speakBtn.disabled = false;
+      };
+      
+      speechSynthesis.speak(currentUtterance);
+    }
+
+    function stopSpeaking() {
+      if (speechSynthesis.speaking) speechSynthesis.cancel();
+      const speakBtn = document.getElementById('speak-btn');
+      speakBtn.classList.remove('opacity-50');
+      speakBtn.disabled = false;
+    }
+
+    function retryExam() {
+      currentQuestion = 0;
+      answers = {};
+      timeRemaining = 90 * 60;
+      document.getElementById('result-page').classList.add('hidden');
+      document.getElementById('exam-page').classList.remove('hidden');
+      examStartTime = new Date();
+      initQuestionNav();
+      showQuestion(0);
+      updateAnsweredCount();
+      startTimer();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('exam-page').classList.contains('hidden')) return;
+      
+      // Prevent shortcuts if typing in input/textarea
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevQuestion();
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextQuestion();
+      }
+      if (e.key >= '1' && e.key <= '5') {
+        e.preventDefault();
+        selectAnswer(parseInt(e.key) - 1);
+      }
+      if (e.key.toLowerCase() === 'h') {
+        e.preventDefault();
+        showQuestion(0); // Home - first question
+      }
+      if (e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        showQuestion(questions.length - 1); // End - last question
+      }
+      if (e.key.toLowerCase() === 'u') {
+        e.preventDefault();
+        jumpToUnanswered(); // Unanswered
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c856e05b4c2712c',t:'MTc3MDE1ODQyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
